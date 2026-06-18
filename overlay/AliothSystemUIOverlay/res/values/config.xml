@@ -16,4 +16,23 @@
     <!-- Whether usage of the proximity sensor during doze is supported -->
     <bool name="doze_proximity_sensor_supported">false</bool>
 
+    <!-- Doze auto brightness from the xiaomi.sensor.aod sensor -->
+    <string name="doze_brightness_sensor_type" translatable="false">xiaomi.sensor.aod</string>
+    <integer-array name="config_doze_brightness_sensor_to_brightness">
+        <item>-1</item>    <!-- 0.0: Never used -->
+        <item>-1</item>    <!-- 1.0: Never used -->
+        <item>-1</item>    <!-- 2.0: Never used -->
+        <item>2</item>     <!-- 3.0: Very dark environment -->
+        <item>24</item>    <!-- 4.0: Bright environment -->
+        <item>4</item>     <!-- 5.0: Dark environment -->
+    </integer-array>
+    <integer-array name="config_doze_brightness_sensor_to_scrim_opacity">
+        <item>-1</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+    </integer-array>
+
 </resources>
