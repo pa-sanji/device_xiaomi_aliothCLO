@@ -63,6 +63,10 @@ PRODUCT_SYSTEM_PROPERTIES += \
 PRODUCT_PACKAGES += \
     com.dsi.ant@1.0.vendor
 
+# Pocket mode
+PRODUCT_PACKAGES += \
+    PocketMode
+
 # ART
 PRODUCT_ENABLE_UFFD_GC := true
 
