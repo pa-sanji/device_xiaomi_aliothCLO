@@ -6,3 +6,7 @@ allow system_server ion_device:chr_file r_file_perms;
 # Read persist.vendor.setWFDInfo.R2 on user builds. The generic QCOM policy
 # only grants this inside userdebug_or_eng().
 get_prop(system_server, vendor_wfd_sys_prop)
+
+# WebView / Chromium app zygote
+allow system_server webview_zygote:process setsched;
+allow system_server app_zygote:process setsched;
