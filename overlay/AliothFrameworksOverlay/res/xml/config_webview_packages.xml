@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<webviewproviders>
+    <!-- AOSP WebView is the only compatible provider on alioth. -->
+    <webviewprovider description="Android WebView" packageName="com.android.webview" availableByDefault="true">
+    </webviewprovider>
+</webviewproviders>
