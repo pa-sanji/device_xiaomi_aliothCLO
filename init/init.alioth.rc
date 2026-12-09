@@ -31,10 +31,11 @@ on post-fs-data
     mkdir /data/vendor/thermal/config 0771 root system
 
 on boot
-    # Charging: leave PPS allowed and keep the stock hvdcp_opti daemon off.
-    # These are persist.* props, so stale values from an older build survive
-    # an update unless they are rewritten here.
-    setprop persist.vendor.pps.disallowed 0
+    # Charging: keep Qualcomm's userspace hvdcp_opti daemon and its PPS state
+    # machine off so the kernel USBPD-PM policy manager owns PPS/charge-pump
+    # control. These are persist.* props, so stale values from an older build
+    # survive an update unless they are rewritten here.
+    setprop persist.vendor.pps.disallowed 1
     setprop persist.vendor.hvdcp_opti.disallowed 1
 
     write /sys/touchpanel/double_tap 1
@@ -113,6 +114,16 @@ service vendor.btmac-sh /vendor/bin/init.mi.btmac.sh
     group system bluetooth wifi
     oneshot
     disabled
+
+# Grant batterysecret the usb group so it can open /sys/class/typec/port0/data_role
+# (owned by system:usb 0660 via ueventd.qcom.rc) for USB-PD DR_SWAP/authentication.
+service batterysecret /vendor/bin/batterysecret
+    override
+    class last_start
+    user root
+    group system usb wakelock
+    disabled
+    seclabel u:r:batterysecret:s0
 
 # NFC
 service qti_esepowermanager_service_1_1 /vendor/bin/hw/vendor.qti.esepowermanager@1.1-service
