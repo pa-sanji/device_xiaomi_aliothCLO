@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Paranoid Android
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- QCA6390 does not support 6GHz -->
+    <bool translatable="false" name="config_wifi6ghzSupport">false</bool>
+
+    <!-- Disable bridged SoftAP mode on alioth -->
+    <bool translatable="false" name="config_wifiBridgedSoftApSupported">false</bool>
+
+    <!-- Disable Multi-STA restricted concurrency when gEnableConcurrentSTA is off -->
+    <bool translatable="false" name="config_wifiMultiStaRestrictedConcurrencyEnabled">false</bool>
+
+    <!-- Disable partial initial scan so full-band scans find better APs -->
+    <bool translatable="false" name="config_wifiEnablePartialInitialScan">false</bool>
+
+    <!-- Indicate the driver does not support NL80211_REG_CHANGED event -->
+    <bool translatable="false" name="config_wifiDriverSupportedNl80211RegChangedEvent">false</bool>
+</resources>

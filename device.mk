@@ -636,6 +636,8 @@ PRODUCT_PACKAGES += \
     AliothSystemUI \
     AliothFrameworksOverlay \
     AliothSystemUIOverlay \
+    AliothWifiOverlay \
+    AliothWifiOverlayMainline \
     SettingsOverlayM2012K11AG \
     SettingsOverlayM2012K11AI \
     SettingsProviderM2012K11AC \
