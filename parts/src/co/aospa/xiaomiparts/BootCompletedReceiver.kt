@@ -12,6 +12,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import co.aospa.xiaomiparts.charging.ChargingModeUtils
 import co.aospa.xiaomiparts.misound.MiSoundUtils
 import co.aospa.xiaomiparts.display.DisplayUtils
 import co.aospa.xiaomiparts.refreshrate.RefreshUtils
@@ -30,5 +31,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
         RefreshUtils.startService(context)
         TouchSamplingUtils.restoreSamplingValue(context)
         DisplayUtils.restore(context)
+        ChargingModeUtils.restore(context)
     }
 }

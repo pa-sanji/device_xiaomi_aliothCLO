@@ -215,4 +215,18 @@
     <string name="misound_speaker_title">Speaker output</string>
     <string name="misound_speaker_summary">Speaker processing follows the active audio route and vendor support. The headphone profile below applies to headphones; it does not select a speaker mode.</string>
     <string name="parts_apply_failed">Could not apply this setting. Please try again.</string>
+
+    <!-- Charging mode -->
+    <string name="charging_mode_title">Charging speed</string>
+    <string name="charging_mode_summary">Limit charging speed to reduce battery heat</string>
+    <string name="charging_limiter_title">Limit charging speed</string>
+    <string name="charging_limiter_summary">Cap charging current when enabled</string>
+    <string name="charging_mode_not_supported">Charging speed control is not supported by the current kernel</string>
+    <string name="charging_profile_title">Charging profile</string>
+    <string name="charging_profile_slow">Slow</string>
+    <string name="charging_profile_slow_summary">Up to 2 A — cooler charging for overnight or light use</string>
+    <string name="charging_profile_medium">Balanced</string>
+    <string name="charging_profile_medium_summary">Up to 4.5 A — moderate speed with lower heat</string>
+    <string name="charging_profile_fast">Fast</string>
+    <string name="charging_profile_fast_summary">Unrestricted — full charger negotiation</string>
 </resources>
