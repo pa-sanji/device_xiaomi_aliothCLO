@@ -681,7 +681,10 @@ PRODUCT_SYSTEM_PROPERTIES += \
     persist.vendor.radio.report_codec=1 \
     persist.radio.NO_STAPA=1 \
     persist.radio.VT_HYBRID_ENABLE=1 \
-    persist.radio.dynamic_sar=false
+    persist.radio.dynamic_sar=false \
+    persist.radio.is_vonr_enabled_0=true \
+    persist.radio.is_vonr_enabled_1=true \
+    persist.vendor.vonr_setting_support=1
 
 PRODUCT_VENDOR_PROPERTIES += \
     persist.radio.multisim.config=dsds \
