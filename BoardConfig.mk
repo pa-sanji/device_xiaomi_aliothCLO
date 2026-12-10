@@ -209,3 +209,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 
 # GameBar
 BOARD_VENDOR_SEPOLICY_DIRS += packages/apps/GameBar/sepolicy/vendor
+
+# WiFi
+QC_WIFI_HIDL_FEATURE_DUAL_STA := true

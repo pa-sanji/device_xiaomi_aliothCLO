@@ -13,6 +13,9 @@
     <!-- Disable Multi-STA restricted concurrency when gEnableConcurrentSTA is off -->
     <bool translatable="false" name="config_wifiMultiStaRestrictedConcurrencyEnabled">false</bool>
 
+    <!-- Enable Multi-STA multi-internet concurrency for Dual-band Wi-Fi -->
+    <bool translatable="false" name="config_wifiMultiStaMultiInternetConcurrencyEnabled">true</bool>
+
     <!-- Disable partial initial scan so full-band scans find better APs -->
     <bool translatable="false" name="config_wifiEnablePartialInitialScan">false</bool>
 
