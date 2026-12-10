@@ -3,3 +3,12 @@ r_dir_file(hal_power_default, sysfs_touchpanel)
 
 # Allow Power hal to write to sysfs_touchpanel
 allow hal_power_default sysfs_touchpanel:file w_file_perms;
+
+# Allow Laminar ADPF controller to apply uclamp.min via sched_setattr
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default {
+    appdomain
+    hal_graphics_composer_server
+    surfaceflinger
+    system_server
+}:process setsched;
