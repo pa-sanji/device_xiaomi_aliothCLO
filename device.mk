@@ -408,10 +408,10 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     debug.sf.treat_170m_as_sRGB=1 \
     debug.sf.hwc_hotplug_error_via_neg_vsync=1 \
     debug.sf.hwc_hdcp_via_neg_vsync=1 \
-    ro.surface_flinger.enable_layer_caching=false \
+    ro.surface_flinger.enable_layer_caching=true \
     debug.sf.enable_adpf_cpu_hint=true \
     debug.hwui.use_hint_manager=true \
-    debug.hwui.target_cpu_time_percent=50
+    debug.hwui.target_cpu_time_percent=70
 
 # NOTE: do not set ro.config.avoid_gfx_accel=true here. ActivityManager
 # .isHighEndGfx() returns false when it is set, which makes SystemUI's
@@ -740,11 +740,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # NOTE: must be PRODUCT_SYSTEM_PROPERTIES — PRODUCT_PROPERTY_OVERRIDES lands in
 # /vendor/build.prop on this tree, where vendor_init lacks set permission on
 # logpersistd_logging_prop (system_public_prop). That produced 4 AVC denials.
+ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_SYSTEM_PROPERTIES += \
     persist.logd.logpersistd=logcatd \
     persist.logd.logpersistd.size=16 \
     persist.logd.logpersistd.rotate_kbytes=2048 \
     persist.logd.logpersistd.buffer=all
+endif
 
 # RmNet Data
 PRODUCT_SYSTEM_PROPERTIES += \
