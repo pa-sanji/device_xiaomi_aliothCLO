@@ -69,8 +69,6 @@ object DisplayUtils {
             }
             val max = FileUtils.readOneLine(DisplayNodes.getBacklightMax())?.trim()
             if (max.isNullOrEmpty()) return fail(false)
-            if (!FileUtils.writeLine(DisplayNodes.getHbmNode(), "1")) return fail(true)
-            if (!FileUtils.writeLine(DisplayNodes.getBacklight(), max)) return fail(true)
             if (
                 !Settings.System.putInt(
                     context.contentResolver,
@@ -78,7 +76,9 @@ object DisplayUtils {
                     255,
                 )
             )
-                return fail(true)
+                return fail(false)
+            if (!FileUtils.writeLine(DisplayNodes.getHbmNode(), "1")) return fail(true)
+            if (!FileUtils.writeLine(DisplayNodes.getBacklight(), max)) return fail(true)
         } else {
             if (!FileUtils.writeLine(DisplayNodes.getHbmNode(), "0")) return false
             if (prefs.contains(PREVIOUS)) {
