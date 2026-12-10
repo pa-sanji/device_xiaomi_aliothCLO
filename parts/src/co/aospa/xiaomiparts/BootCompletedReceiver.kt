@@ -18,6 +18,7 @@ import co.aospa.xiaomiparts.display.DisplayUtils
 import co.aospa.xiaomiparts.refreshrate.RefreshUtils
 import co.aospa.xiaomiparts.thermal.ThermalUtils
 import co.aospa.xiaomiparts.touchsampling.TouchSamplingUtils
+import co.aospa.xiaomiparts.vpp.VppUtils
 
 class BootCompletedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
@@ -32,5 +33,8 @@ class BootCompletedReceiver : BroadcastReceiver() {
         TouchSamplingUtils.restoreSamplingValue(context)
         DisplayUtils.restore(context)
         ChargingModeUtils.restore(context)
+        if (VppUtils.isS2hEnabled(context) || VppUtils.isMemcEnabled(context)) {
+            VppUtils.startService(context)
+        }
     }
 }

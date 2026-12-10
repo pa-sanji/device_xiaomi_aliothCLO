@@ -229,4 +229,13 @@
     <string name="charging_profile_medium_summary">Up to 4.5 A — moderate speed with lower heat</string>
     <string name="charging_profile_fast">Fast</string>
     <string name="charging_profile_fast_summary">Unrestricted — full charger negotiation</string>
+
+    <!-- VPP Picture Engine -->
+    <string name="vpp_title">Picture engine</string>
+    <string name="vpp_summary">Qualcomm Video Post-Processing enhancements</string>
+    <string name="vpp_s2h_title">SDR to HDR</string>
+    <string name="vpp_s2h_summary">Enhance SDR video playback to HDR-like contrast and color</string>
+    <string name="vpp_memc_title">Motion smoothing (MEMC)</string>
+    <string name="vpp_memc_summary">Interpolate frames for smoother video playback</string>
+    <string name="vpp_video_apps_title">Video applications</string>
 </resources>

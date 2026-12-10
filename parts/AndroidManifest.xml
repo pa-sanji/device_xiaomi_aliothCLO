@@ -245,6 +245,26 @@
                 android:resource="@string/charging_mode_summary" />
         </activity>
 
+        <activity
+            android:name=".vpp.VppSettingsActivity"
+            android:label="@string/vpp_title"
+            android:exported="false"
+            android:theme="@style/Theme.XiaomiParts">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/vpp_summary" />
+        </activity>
+
+        <service
+            android:name=".vpp.VppService"
+            android:exported="false" />
+
     </application>
 
 </manifest>
