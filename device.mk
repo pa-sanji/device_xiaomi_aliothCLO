@@ -404,6 +404,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     debug.sf.defer_refresh_rate_when_off=1
 
 PRODUCT_ODM_PROPERTIES += \
+    vendor.display.disable_scaler=1 \
     vendor.display.use_smooth_motion=0
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
