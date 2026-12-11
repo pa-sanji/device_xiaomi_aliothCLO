@@ -18,7 +18,7 @@
     </screenBrightnessMap>
 
     <!-- Stock HBM configuration. Android 17 uses the modern HBM controller. -->
-    <highBrightnessMode enabled="true">
+    <highBrightnessMode enabled="false">
         <transitionPoint>0.4998779</transitionPoint>
         <minimumLux>6001</minimumLux>
         <timing>
