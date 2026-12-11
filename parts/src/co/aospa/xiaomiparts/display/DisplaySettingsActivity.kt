@@ -30,7 +30,8 @@ class DisplaySettingsActivity : PartsActivity() {
         OnResume { revision++ }
         val dc =
             remember(revision) {
-                DisplayUtils.isDcDimmingSupported() to DisplayUtils.isDcDimmingEnabled()
+                val supported = DisplayUtils.isDcDimmingSupported()
+                supported to (supported && DisplayUtils.isDcDimmingEnabled())
             }
         val hbm =
             remember(revision) { DisplayUtils.isHbmSupported() to DisplayUtils.isHbmEnabled() }
