@@ -40,7 +40,7 @@ class VppService : Service() {
                         VppUtils.applyVppProps(false, false)
                         previousApp = ""
                     }
-                    Intent.ACTION_SCREEN_ON -> VppUtils.updateState(context)
+                    Intent.ACTION_SCREEN_ON -> VppUtils.applyCurrentState(context)
                 }
             }
         }
@@ -76,11 +76,11 @@ class VppService : Service() {
                 addAction(Intent.ACTION_SCREEN_ON)
             }
         registerReceiver(intentReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-        VppUtils.updateState(this)
+        VppUtils.applyCurrentState(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        VppUtils.updateState(this)
+        VppUtils.applyCurrentState(this)
         return START_STICKY
     }
 

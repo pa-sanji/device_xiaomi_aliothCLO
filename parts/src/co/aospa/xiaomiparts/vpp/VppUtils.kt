@@ -35,6 +35,9 @@ object VppUtils {
     const val PROP_VIDEO_FRC = "debug.media.video.frc"
     const val PROP_VPP_ENABLE = "debug.media.vpp.enable"
 
+    private var lastS2h: Boolean? = null
+    private var lastMemc: Boolean? = null
+
     fun isS2hEnabled(context: Context): Boolean =
         PartsPreferences.getDefaultSharedPreferences(context).getBoolean(PREF_S2H_ENABLE, false)
 
@@ -89,10 +92,13 @@ object VppUtils {
     }
 
     fun applyVppProps(enableS2h: Boolean, enableMemc: Boolean) {
+        if (lastS2h == enableS2h && lastMemc == enableMemc) return
         try {
             SystemProperties.set(PROP_VIDEO_VPP, if (enableS2h) "true" else "false")
             SystemProperties.set(PROP_VIDEO_FRC, if (enableMemc) "true" else "false")
             SystemProperties.set(PROP_VPP_ENABLE, if (enableS2h || enableMemc) "true" else "false")
+            lastS2h = enableS2h
+            lastMemc = enableMemc
         } catch (e: Exception) {
             Log.e(TAG, "Failed to set VPP properties", e)
         }
@@ -110,7 +116,7 @@ object VppUtils {
         applyVppProps(s2hEnabled && isVideoApp, memcEnabled && isVideoApp)
     }
 
-    fun updateState(context: Context) {
+    fun applyCurrentState(context: Context) {
         val s2hEnabled = isS2hEnabled(context)
         val memcEnabled = isMemcEnabled(context)
         if (!s2hEnabled && !memcEnabled) {
@@ -118,7 +124,6 @@ object VppUtils {
             stopService(context)
             return
         }
-        startService(context)
         val fgPkg =
             try {
                 ActivityTaskManager.getService()?.focusedRootTaskInfo?.topActivity?.packageName
@@ -130,5 +135,17 @@ object VppUtils {
         } else {
             applyVppProps(false, false)
         }
+    }
+
+    fun updateState(context: Context) {
+        val s2hEnabled = isS2hEnabled(context)
+        val memcEnabled = isMemcEnabled(context)
+        if (!s2hEnabled && !memcEnabled) {
+            applyVppProps(false, false)
+            stopService(context)
+            return
+        }
+        startService(context)
+        applyCurrentState(context)
     }
 }
